@@ -1,0 +1,3 @@
+##  OkHttp使用及源码阅读笔记
+### 1.OkHttp内部拦截并处理了HttpCode，非200时直接抛出HttpException，如果服务端接口是标准Restful，则需要在Observable的onError判断并拦截异常，通过e.response拿到resonse,response.errorBody 拿到接口返回。
+### 2.OkHttp实现了Websocket，并且内部实现了自动回复Pong消息机制，通过设置pingInterval可以设置客户端定时发送ping消息的功能，如果在发送ping的下一个周期内未收到服务端回复的pong消息，则会反馈connectTimeout异常，从而来判断服务端是否断链。
